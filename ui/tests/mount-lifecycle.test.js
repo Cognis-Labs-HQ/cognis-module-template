@@ -15,7 +15,7 @@ const modules = {
     "i18n.js": {
         createI18n: async () => {
             if (translationWait) await translationWait;
-            return { t: (key) => key };
+            return { translate: (key) => key };
         },
     },
     "escape-html.js": { escapeHtml: String },
