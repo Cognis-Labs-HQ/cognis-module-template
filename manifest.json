@@ -2,7 +2,7 @@
     "id": "module-template",
     "uuid": "cc810afb-4fe6-5ef7-8f0b-e23676e01db3",
     "name": "module.module.template.name",
-    "version": "1.0.22",
+    "version": "1.0.23",
     "class": "extension",
     "template": true,
     "coreApiVersion": "v1",
@@ -44,7 +44,7 @@
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "1ce32b675ad9d726226f0b18eb9af87e0ab6e496d54846ececaa6116e4c4f951"
+            "sha256": "4698b8d279a9675067f4dc23d2621f6c4bac81bc0bc7af8508ada83440944fe3"
         },
         {
             "path": ".github/documentation/README.de.md",
@@ -284,11 +284,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "7ef25af1cfcb8927ab6e9b7762c5e7235a5518c49479c1d9483b89e44ba63c09"
+            "sha256": "3f70364800db740c4acdee429d71d245a509d068d0c1ecc796923e99caebee92"
         },
         {
             "path": "package.json",
-            "sha256": "abd172fcd9a5b5b30ee47684f4d7cf8687c439a0206c432aa6e2727ee15a3477"
+            "sha256": "906a5d4a8647eedcea083b88b3e20e5cd52b10c59e0b919c36c31ade9cf02d45"
         },
         {
             "path": "routes.json",
@@ -332,7 +332,7 @@
         },
         {
             "path": "tooling/reuse/ambiguous-names.js",
-            "sha256": "a1b37d839e684e5dd73076e80a8338c5b820cb6a3bac2ffa9a3bdc8a13368e89"
+            "sha256": "0212e2223a8d28f31c2406ea48b09bbfa4ca3719d17eab3606a7cc38f5685e1e"
         },
         {
             "path": "tooling/reuse/source-files.js",
@@ -348,7 +348,7 @@
         },
         {
             "path": "ui/app.js",
-            "sha256": "2535993c390877b405efc0f42dec9f8c17272ce7d2496f135ed96af85b9f1a72"
+            "sha256": "ca9a4e9e063c972f3102bcb33288c2179fe183ab9f55df5cc0144fe319d43f41"
         },
         {
             "path": "ui/index.html",
@@ -372,11 +372,15 @@
         },
         {
             "path": "ui/navbar.js",
-            "sha256": "0bc29b9ee215e54b604acad21fe3c9f01eb0d1300183c94e21e847c5b8c1e2c4"
+            "sha256": "d58757f04a4f035a46a4e6ec5e50ae5b5d20218c4a99547f1cd1ba61877b0311"
         },
         {
             "path": "ui/reuse/resources.js",
             "sha256": "59376ea078fd45cfe811c633223e10a572919fcfbd15c638dfba088233b9eaab"
+        },
+        {
+            "path": "ui/reuse/translation-resolver.js",
+            "sha256": "f2f59a4b66f5532d9c609ff728ad3e02f743c0f67cc48897da041a4b7cb1b8e3"
         },
         {
             "path": "ui/styles/showcase.css",
@@ -388,11 +392,11 @@
         },
         {
             "path": "ui/tests/ambiguous-names.test.js",
-            "sha256": "82aefaaefafa5916288c7ad02d60be1de85c0b371f7cf3fcf19a8c8271f92924"
+            "sha256": "a6960eb16b9ad57d5697bb852ff2827f9cc2e5c025d82be1549791ae07604e48"
         },
         {
             "path": "ui/tests/fixtures/naming-cases.json",
-            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
+            "sha256": "296260f50d95cd2e0afae881f24099882564a647be84859ac66225c671dc7d32"
         },
         {
             "path": "ui/tests/localization-quality.test.js",
@@ -400,11 +404,15 @@
         },
         {
             "path": "ui/tests/mount-lifecycle.test.js",
-            "sha256": "a875dae4805a1de89ef6b3b21e6ab368aae898f3240d3b2bebd0eb4d15ba924b"
+            "sha256": "9f1d087947e8c7f0ada5116f605b526f07c3b767c7d242e6bca43132f2b0ada3"
         },
         {
             "path": "ui/tests/regression.test.js",
             "sha256": "112313c3ed5aa4549bbd261ae45e930a7578466f36328c0cce5da00a478c243e"
+        },
+        {
+            "path": "ui/tests/translation-resolver.test.js",
+            "sha256": "a029abc5328911dcfc391751f640e0aaf34ada97770185c9920abe0a92b0e336"
         }
     ],
     "documentation": {

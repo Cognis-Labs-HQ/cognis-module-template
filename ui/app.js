@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "./reuse/translation-resolver.js";
 import { uiCtx, importReuseModule } from "./reuse/resources.js";
 
 const [
@@ -31,9 +32,13 @@ export async function mount(root, { signal: mountSignal } = {}) {
         once: true,
         signal,
     });
-    const i18n = await createI18n({
-        componentStringBaseUrls: ["/static/modules/module-template/languages"],
-    });
+    const i18n = normalizeTranslationResolver(
+        await createI18n({
+            componentStringBaseUrls: [
+                "/static/modules/module-template/languages",
+            ],
+        }),
+    );
     if (signal.aborted) return;
     const response = await apiFetch(
         "/static/modules/module-template/templates/showcase.html",
@@ -41,7 +46,7 @@ export async function mount(root, { signal: mountSignal } = {}) {
     );
     if (!response.ok) throw new Error("Module template markup is unavailable.");
     const template = (await response.text()).replace(/{{([^}]+)}}/g, (_, key) =>
-        escapeHtml(i18n.t(key)),
+        escapeHtml(i18n.translate(key)),
     );
     if (signal.aborted) return;
     const reportError = (error) => {
@@ -54,9 +59,12 @@ export async function mount(root, { signal: mountSignal } = {}) {
                 error: error instanceof Error ? error.message : String(error),
             },
         );
-        uiCtx.capabilities.get("ui:showToast")(i18n.t("ui.reuse.error"), {
-            variant: "error",
-        });
+        uiCtx.capabilities.get("ui:showToast")(
+            i18n.translate("ui.reuse.error"),
+            {
+                variant: "error",
+            },
+        );
     };
     const loadItems = async () => {
         const result = await apiFetch(API_PATH, { signal });
@@ -85,7 +93,7 @@ export async function mount(root, { signal: mountSignal } = {}) {
                 if (!created.ok) throw new Error("Item creation failed.");
                 await loadItems();
                 uiCtx.capabilities.get("ui:showToast")(
-                    i18n.t("module.module.template.item.created"),
+                    i18n.translate("module.module.template.item.created"),
                     { variant: "success" },
                 );
             } catch (error) {
@@ -98,13 +106,13 @@ export async function mount(root, { signal: mountSignal } = {}) {
         i18n,
         allowCustomization: false,
         pageContext: {
-            title: i18n.t("module.module.template.title"),
-            subtitle: i18n.t("module.module.template.intro"),
+            title: i18n.translate("module.module.template.title"),
+            subtitle: i18n.translate("module.module.template.intro"),
         },
         elements: [
             {
                 id: "module-template-showcase",
-                label: i18n.t("module.module.template.title"),
+                label: i18n.translate("module.module.template.title"),
                 pinned: true,
                 gridSize: { default: [12, 4], min: [4, 3], max: "full" },
                 render: () => template,
